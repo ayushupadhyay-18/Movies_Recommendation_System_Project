@@ -1,15 +1,16 @@
-# 🎬 Movies Recommendation System
+# 🎬 Movie Recommendation System
 
 A Movie Recommendation System built using Python, Machine Learning, Streamlit, and Pandas.
 
 ## 📌 About the Project
-This project recommends similar movies based on movie descriptions using TF-IDF Vectorization and Cosine Similarity.
+This project recommends 5 similar movies based on the user's selected movie using TF-IDF Vectorization and Cosine Similarity.
 
-## 🚀 Features
+## ✨ Features
 - Recommends 5 similar movies.
 - Uses Machine Learning techniques.
 - Simple and user-friendly interface.
-- Displays movie recommendations.
+- Displays average movie ratings.
+- Shows total ratings for recommended movies.
 
 ## 🛠️ Technologies Used
 - Python
@@ -21,7 +22,7 @@ This project recommends similar movies based on movie descriptions using TF-IDF 
 
 ## 📂 Project Structure
 ```text
-Movies_Recommendation_System_Project/
+Movies_Recommendation_System/
 │
 ├── dataset/
 │   ├── movies.csv
@@ -29,7 +30,8 @@ Movies_Recommendation_System_Project/
 │
 ├── app.py
 ├── recommend.py
-└── requirements.txt
+├── requirements.txt
+└── README.md
 ```
 
 ## ⚙️ Installation
@@ -39,7 +41,7 @@ Movies_Recommendation_System_Project/
 git clone YOUR_GITHUB_REPOSITORY_URL
 ```
 
-2. Install required libraries:
+2. Install dependencies:
 ```bash
 pip install -r requirements.txt
 ```
@@ -49,8 +51,8 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
+## 🚀 Project Status
+Completed and working successfully.
+
 ## 👨‍💻 Author
 Ayush Upadhyay
-
-## 📌 Project Status
-Initial version completed. Further improvements are in progress.
