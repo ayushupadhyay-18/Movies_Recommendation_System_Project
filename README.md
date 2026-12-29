@@ -59,4 +59,4 @@ Ayush Upadhyay
 
 ## Project Screenshot
 
-![Movie Recommendation System](screenshots/app.png)
+![Movie Recommendation System](Screenshots/app.png)
