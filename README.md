@@ -56,3 +56,7 @@ Completed and working successfully.
 
 ## 👨‍💻 Author
 Ayush Upadhyay
+
+## Project Screenshot
+
+![Movie Recommendation System](screenshots/app.png)
