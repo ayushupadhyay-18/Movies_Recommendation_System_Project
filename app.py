@@ -15,9 +15,15 @@ st.set_page_config(
 # TMDB API Key
 API_KEY = st.secrets.get("TMDB_API_KEY", "")
 
-# Load datasets
-movies = pd.read_csv("dataset/movies.csv")
-ratings = pd.read_csv("dataset/ratings.csv")
+# Load datasets with caching
+@st.cache_data
+def load_data():
+    movies = pd.read_csv("dataset/movies.csv")
+    ratings = pd.read_csv("dataset/ratings.csv")
+
+    return movies, ratings
+
+movies, ratings = load_data()
 
 # Calculate average ratings
 rating_data = ratings.groupby("movieId").agg(
@@ -31,14 +37,21 @@ movies = movies.merge(rating_data, on="movieId", how="left")
 movies["average_rating"] = movies["average_rating"].fillna(0)
 movies["total_ratings"] = movies["total_ratings"].fillna(0)
 
-# Create ML model
-tfidf = TfidfVectorizer()
+# Create ML model with caching
+@st.cache_data
+def create_similarity(genres):
 
-tfidf_matrix = tfidf.fit_transform(
-    movies["genres"].fillna("")
-)
+    tfidf = TfidfVectorizer()
 
-similarity = cosine_similarity(tfidf_matrix)
+    tfidf_matrix = tfidf.fit_transform(genres)
+
+    similarity = cosine_similarity(tfidf_matrix)
+
+    return similarity
+
+genres = tuple(movies["genres"].fillna("").astype(str))
+
+similarity = create_similarity(genres)
 
 # Fetch movie poster from TMDB
 
